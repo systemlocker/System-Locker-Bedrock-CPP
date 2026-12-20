@@ -24,6 +24,8 @@ namespace syslocker::bedrock
         InvalidKey,
         KeyFrozen,
         HwidBanned,
+        HwidBan,
+        VpnBan,
         HwidMismatch,
         SpoofSuspected,
         SystemPaused,

@@ -10,7 +10,7 @@ namespace syslocker::bedrock
     namespace
     {
         using Entry = std::pair<std::string_view, ResponseCode>;
-        constexpr std::array<Entry, 30> kCodes{{
+        constexpr std::array<Entry, 32> kCodes{{
             {"OK", ResponseCode::Ok},
             {"OUTDATED", ResponseCode::Outdated},
             {"MISSING_FIELD", ResponseCode::MissingField},
@@ -22,6 +22,8 @@ namespace syslocker::bedrock
             {"INVALID_KEY", ResponseCode::InvalidKey},
             {"KEY_FROZEN", ResponseCode::KeyFrozen},
             {"HWID_BANNED", ResponseCode::HwidBanned},
+            {"HWID_BAN", ResponseCode::HwidBan},
+            {"VPN_BAN", ResponseCode::VpnBan},
             {"HWID_MISMATCH", ResponseCode::HwidMismatch},
             {"SPOOF_SUSPECTED", ResponseCode::SpoofSuspected},
             {"SYSTEM_PAUSED", ResponseCode::SystemPaused},
