@@ -57,3 +57,9 @@ THIRD_PARTY_NOTICES.md
 The package is supported for Windows x64 applications built with a compatible
 Microsoft Visual C++ toolset. The source is also published in this repository
 for embedding directly into projects on other platforms and toolchains.
+
+## Documentation
+
+- [Bedrock API Reference](https://systemlocker.net/documentation/bedrock)
+- [C++ Software Licensing](https://systemlocker.net/solutions/cpp-software-licensing)
+- [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid)

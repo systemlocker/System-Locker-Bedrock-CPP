@@ -2,8 +2,11 @@
 
 ![System Locker Logo](logo.png)
 
-A C++20 reference client for System Locker's signed, session-based Bedrock
-authentication protocol.
+A C++20 reference client for System Locker's signed, session-based
+[Bedrock authentication protocol](https://systemlocker.net/documentation/bedrock).
+For an architectural overview of licensing C++ desktop applications — including
+Bedrock sessions, offline leases, hardware binding, and binary hardening — see
+the [C++ Software Licensing guide](https://systemlocker.net/solutions/cpp-software-licensing).
 
 Bedrock treats every server response as hostile until its Ed25519 signature is
 verified with the public key already pinned in the application. The library
@@ -70,7 +73,9 @@ Name additional hard-locked factors with `Config::slHwidExtraMandatory` (for exa
 `machine_guid`).
 
 A hard lock chosen when the shared device state is enrolled cannot be
-weakened by another application.
+weakened by another application. See the [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid)
+and [Protect Against Key Sharing](https://systemlocker.net/solutions/protect-against-key-sharing)
+for more on factor recovery and hardware binding.
 
 ## Security properties
 
@@ -252,9 +257,11 @@ terminal timing response.
 
 ## Variables and Invisible Folder
 
-Request server-side variables and an Invisible Folder Advanced token during
-initialization. Missing variables are represented as `std::nullopt`, matching
-Bedrock's signed JSON value of `false`.
+Request [server-side variables](https://systemlocker.net/documentation/variables)
+and an Invisible Folder Advanced token during initialization (see
+[Distribute Software and Updates](https://systemlocker.net/solutions/software-distribution-and-updates)).
+Missing variables are represented as `std::nullopt`, matching Bedrock's signed
+JSON value of `false`.
 
 ```cpp
 syslocker::bedrock::InitializationOptions options;
@@ -333,6 +340,15 @@ if (auth && auth->response.code == ResponseCode::GoogleSsoRequired)
 You can also start the flow before any denial: `client.beginGoogleSso()`
 (or `beginGoogleSso(systemId)`) opens the portal and returns an
 `SsoLaunch{ url, opened }`.
+
+## Documentation
+
+- [Bedrock API Reference](https://systemlocker.net/documentation/bedrock): protocol flow, Ed25519 verification, heartbeats, and response codes
+- [C++ Software Licensing](https://systemlocker.net/solutions/cpp-software-licensing): licensing Windows and desktop C++ apps with Bedrock, SL-HWID, and Rampart
+- [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid): fault-tolerant hardware binding in C++20
+- [Distribute Software and Updates](https://systemlocker.net/solutions/software-distribution-and-updates): gated downloads and in-memory payloads via Invisible Folder
+- [Server-side Variables Reference](https://systemlocker.net/documentation/variables): retrieving protected values during initialization
+- [Offline Software Licensing with Nightflyer](https://systemlocker.net/solutions/offline-software-licensing): when your C++ app needs to run offline between server checks
 
 ## Repository layout
 
